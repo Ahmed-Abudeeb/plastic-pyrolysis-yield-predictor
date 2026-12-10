@@ -1,0 +1,60 @@
+column,unit,description,origin
+record_id,-,"Stable row identifier (PPY-xxxx), assigned after sorting by DOI and upstream row",derived
+doi,-,DOI of the source paper (lower case); grouping key for cross-validation,reported (upstream)
+doi_url,-,https://doi.org/ link,derived
+source_citation,-,Citation string and extraction scope as written by the upstream compiler,reported (upstream)
+run_label,-,Table/figure and run identifier in the source,reported (upstream)
+hdpe_wt,wt%,HDPE fraction of feed,reported
+ldpe_wt,wt%,LDPE fraction of feed (unspecified PE mapped to LDPE by upstream; see notes),reported
+lldpe_wt,wt%,LLDPE fraction of feed,reported
+pp_wt,wt%,PP fraction of feed,reported
+ps_wt,wt%,PS fraction of feed (HIPS/EPS counted as PS),reported
+pvc_wt,wt%,PVC fraction of feed,reported
+pet_wt,wt%,PET fraction of feed,reported
+other_wt,wt%,"100 - sum of listed polymers (non-listed plastics, paper, inerts in real waste)",derived
+polymer_sum_wt,wt%,Sum of listed polymer fractions,derived
+feedstock_class,-,"Single polymer if >=95 wt%, else 'mixed'; 'unknown' if no composition",derived
+plastic_source,-,Virgin or Waste,reported
+is_waste,0/1,1 = post-consumer/industrial waste,derived
+c_wt_theor,wt%,Stoichiometric C content of identified polymer fraction,derived (stoichiometry)
+h_wt_theor,wt%,Stoichiometric H content,derived (stoichiometry)
+o_wt_theor,wt%,Stoichiometric O content (from PET),derived (stoichiometry)
+cl_wt_theor,wt%,Stoichiometric Cl content (from PVC),derived (stoichiometry)
+h_to_c_molar,mol/mol,Stoichiometric H/C ratio of feed,derived (stoichiometry)
+temperature_c,°C,Pyrolysis temperature (final set point; pyrolysis stage for two-stage rigs),reported
+heating_rate_c_min,°C/min,Heating rate,reported
+reaction_time_min,min,Reaction/holding time,reported
+particle_size_mm,mm,Plastic particle size (range midpoints by upstream),reported
+reactor_type,-,Reactor type as compiled,reported
+reactor_class,-,batch | fixed_bed | fluidized_spouted | microwave,derived
+operation_mode,-,batch | semi_batch | continuous,reported
+is_catalytic,0/1,1 if a catalyst amount or contact mode is reported,derived
+catalyst_family,-,"Rule-based family (zsm5, y_zeolite, beta_zeolite, other_zeolite, fcc, mesoporous_silica, silica_alumina, clay, metal_oxide_salt, carbon, other_unspecified, none)",derived (keyword rules)
+catalytic_mode,-,in_situ | ex_situ | none | unknown,reported
+plastic_to_cat,g/g,Plastic-to-catalyst mass ratio as reported,reported
+cat_to_plastic,g/g,Catalyst-to-plastic mass ratio = 1/plastic_to_cat; 0 for thermal runs,derived
+catalyst_loading_wt,wt%,Catalyst loading relative to plastic (=100/plastic_to_cat),reported
+acidity_umol_g,µmol/g,"Total catalyst acidity (method varies: NH3-TPD, pyridine IR)",reported
+si_al,mol/mol,Framework or bulk Si/Al ratio,reported/converted by upstream
+sbet_m2_g,m²/g,BET surface area of catalyst,reported
+oil_yield_wt,wt%,Liquid/oil yield on plastic fed (definition varies; see conv_* and notes),reported
+gas_yield_wt,wt%,Non-condensable gas yield,reported
+solid_yield_wt,wt%,Solid residue/char/wax yield,reported
+n_yields_reported,count,Number of the three yields reported,derived
+closure_wt,wt%,oil+gas+solid when all reported,derived
+conv_oil_incl_c5_c9,0/1,Source counts C5-C9 vapours as oil (UMIST/Lin-group re-split),derived (notes)
+conv_solid_is_unconverted,0/1,Source reports unconverted polymer as solid,derived (notes)
+conv_wax_excluded_from_oil,0/1,Wax excluded from oil in the source,derived (notes)
+qc_flags,-,Semicolon-separated QC flags (see DATA_CARD §3-4),derived
+use_oil_model,bool,Row used for the oil-yield task,derived
+use_distribution_model,bool,Row used for the 3-product task,derived
+value_basis,-,"How the value was read: Table, Text, Graph/Figure (digitised) ...",reported (upstream)
+yield_evidence,-,Quoted/located evidence for the yield value,reported (upstream)
+feed_evidence,-,Quoted/located evidence for the feedstock,reported (upstream)
+extraction_notes,-,"Upstream extractor's notes: conversions, assumptions, caveats",reported (upstream)
+upstream_group_id,-,Group_ID in the upstream workbook,provenance
+upstream_candidate_id,-,Candidate_ID in the upstream audit sheet,provenance
+upstream_source_id,-,Source_ID in the upstream audit sheet,provenance
+upstream_batch,-,Upstream audit batch,provenance
+upstream_excel_row,-,Row in upstream ML_Dataset sheet,provenance
+curation_source,-,Upstream repository@commit,provenance

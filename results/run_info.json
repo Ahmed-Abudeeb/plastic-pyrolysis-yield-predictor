@@ -1,0 +1,10 @@
+{
+  "cv_seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_splits": 5,
+  "alpha": 0.1,
+  "n_members": 20
+}
